@@ -1,0 +1,21 @@
+{
+  "name": "برنامج أعمال الموجّهة – ثانوية السيدة عائشة رضي الله عنها الشرعية للبنات",
+  "short_name": "أعمال الموجّهة",
+  "description": "برنامج متكامل لإدارة أعمال الموجّهة يعمل محليًا دون إنترنت",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f5f7f8",
+  "theme_color": "#17364d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

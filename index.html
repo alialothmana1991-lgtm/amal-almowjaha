@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج أعمال الموجّهة | ثانوية السيدة عائشة رضي الله عنها الشرعية للبنات</title>
+<style>
+:root{--primary:#17364d;--secondary:#b28a3d;--bg:#f2f4f6;--card:#fff;--text:#24313b;--muted:#71808c;--danger:#b33b3b;--success:#2d7657;--border:#dfe5e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}.app{display:block;min-height:100vh}
+.sidebar{position:sticky;top:0;width:100%;background:linear-gradient(90deg,#17364d,#0d2535);color:#fff;padding:12px 18px;z-index:10;box-shadow:0 4px 16px #17364d22}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px 14px;border:1px solid #ffffff22;background:#ffffff0d;border-radius:14px;margin-bottom:10px}.brand h1{font-size:18px;line-height:1.5;margin:0 0 3px}.brand small{color:#e0c989}
+.nav-title{display:none}.nav{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:3px 0 5px;scrollbar-width:thin}.nav button{flex:0 0 auto;border:0;background:transparent;color:#e9eef2;text-align:center;padding:9px 13px;border-radius:9px;margin:0;font:inherit}.nav button:hover,.nav button.active{background:#ffffff1c;color:#fff}
+.main{margin:0;width:100%;padding:20px}.topbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}.title h2{margin:0;color:var(--primary)}.title p{margin:5px 0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--primary);color:#fff}.btn.secondary{background:var(--secondary)}.btn.success{background:var(--success)}.btn.danger{background:var(--danger)}.btn.light{background:#fff;color:var(--primary);border:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:var(--card);border-radius:14px;box-shadow:0 5px 18px #17364d14}.card{padding:18px}.panel{padding:18px;margin-bottom:16px}.stat .num{font-size:30px;font-weight:bold;color:var(--primary)}.stat .label{color:var(--muted);margin-top:4px}
+.section{display:none}.section.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:240px}.input,select,textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px;background:#fff;font:inherit}textarea{resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:12px;color:#596a76;margin-bottom:5px}.full{grid-column:1/-1}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:10px;border-bottom:1px solid var(--border);text-align:right;vertical-align:top}th{background:#f7f1e3;color:var(--primary);font-size:13px}td{font-size:13px}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf1f4;font-size:11px}.badge.red{background:#fae5e5;color:#9c2f2f}.badge.gold{background:#f7edd8;color:#795b20}.badge.green{background:#e4f2eb;color:#246148}
+.empty{text-align:center;padding:30px;color:var(--muted)}.notice{padding:12px;background:#fff8e8;border-right:4px solid var(--secondary);border-radius:9px;margin-bottom:8px}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi>div{padding:15px;background:#f7f9fa;border-radius:10px}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.show{display:flex}.modalbox{background:#fff;border-radius:16px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{border:0;background:#eee;border-radius:8px;padding:7px 11px}
+.footer{text-align:center;color:#7d8992;font-size:12px;margin:25px}
+.designer{margin-top:6px;color:#b28a3d;font-weight:bold;font-size:12px}
+.nav::-webkit-scrollbar{height:5px}.nav::-webkit-scrollbar-thumb{background:#ffffff33;border-radius:20px}.hidden{display:none!important}.print-header{display:none}
+@media(max-width:1050px){.main{padding:16px}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.brand{display:block}.grid,.formgrid,.kpi{grid-template-columns:1fr}.topbar{display:block}.actions{margin-top:10px}.main{padding:12px}.nav button{padding:8px 10px;font-size:12px}}.app{display:block}.main{margin:0;width:100%;padding:12px}.grid,.formgrid,.kpi{grid-template-columns:1fr}.topbar{display:block}.actions{margin-top:10px}}
+@media print{
+  @page{size:A4 portrait;margin:15mm}
+  html,body{background:#fff!important}
+  .sidebar,.topbar,.no-print,.toolbar,.actions,.footer,.card,.kpi,.notice{display:none!important}
+  .main{margin:0!important;width:100%!important;padding:0!important}
+  .section{display:none!important}
+  .section.active{display:block!important}
+  .section.active > .panel{display:block!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important}
+  .section.active > .panel > *:not(.tablewrap):not(.print-header){display:none!important}
+  .section.active .tablewrap{display:block!important;overflow:visible!important}
+  .section.active table{width:100%!important;min-width:0!important;border-collapse:collapse!important;font-size:11px!important}
+  .section.active th,.section.active td{border:1px solid #555!important;padding:6px!important;color:#000!important;background:#fff!important}
+  .section.active th{font-weight:bold!important;background:#f3f3f3!important}
+  .section.active th:last-child,.section.active td:last-child{display:none!important}
+  .print-header{display:block!important;text-align:center;margin-bottom:12px!important;color:#000!important}
+  .print-header h2{font-size:18px!important;margin:0 0 6px!important}
+  .print-header h3{font-size:15px!important;margin:0 0 10px!important}
+  .print-header .print-names{font-size:12px!important;margin-top:6px!important}
+  #reportResult .print-header{display:block!important}
+  #reportResult{display:block!important}
+  #reportResult .tablewrap{display:block!important}
+}
+
+/* ===== Mobile Professional PWA Layer ===== */
+:root{--gold2:#d4b66a;--navy2:#102b3d}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.app-shell{display:none}
+.mobile-top{display:none}
+@media(max-width:720px){
+  body{background:#f5f7f8}
+  .sidebar{position:sticky;top:0;padding:8px 10px;background:linear-gradient(135deg,var(--navy2),#17364d);box-shadow:0 4px 20px #0002}
+  .brand{padding:9px 11px;margin-bottom:7px;border-radius:13px}
+  .brand h1{font-size:15px}.brand small{font-size:10px}
+  .nav{gap:5px;padding-bottom:3px}
+  .nav button{font-size:11px;padding:8px 10px;border-radius:10px}
+  .main{padding:9px}
+  .topbar{background:#fff;padding:12px;border-radius:14px;box-shadow:0 3px 14px #0000000b;margin-bottom:10px}
+  .title h2{font-size:18px}.title p{font-size:11px}
+  .grid{gap:9px}
+  .card{padding:13px;border-radius:13px}
+  .stat .num{font-size:24px}
+  .panel{padding:12px;border-radius:13px;margin-bottom:10px}
+  .formgrid{gap:9px}
+  .btn{padding:9px 11px;font-size:12px}
+  .input,select,textarea{font-size:13px;padding:9px}
+  table{min-width:680px}
+  th,td{padding:8px;font-size:11px}
+}
+.install-card{display:none}
+@media(max-width:720px){
+ .install-card{display:block;background:linear-gradient(135deg,#17364d,#28536d);color:white;padding:12px;border-radius:14px;margin-bottom:10px;box-shadow:0 5px 16px #17364d22}
+ .install-card b{color:#fff}.install-card small{color:#dce7ed}
+ .install-btn{background:var(--gold2);color:#17364d;border:0;border-radius:9px;padding:8px 12px;font-weight:bold;margin-top:8px}
+}
+
+</style>
+
+<style id="print-sheet-style">
+#printSheet{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{
+    display:block!important;
+    width:100%!important;
+    direction:rtl!important;
+    font-family:Tahoma,Arial,sans-serif!important;
+    color:#000!important;
+    background:#fff!important;
+  }
+  #printSheet .ps-title{text-align:center;margin-bottom:12px}
+  #printSheet .ps-title h1{font-size:18px;margin:0 0 5px}
+  #printSheet .ps-title h2{font-size:15px;margin:0 0 8px}
+  #printSheet .ps-meta{font-size:12px;margin:4px 0 12px}
+  #printSheet table{width:100%;border-collapse:collapse;table-layout:auto}
+  #printSheet th,#printSheet td{border:1px solid #555;padding:6px 5px;text-align:right;vertical-align:top;font-size:10.5px;color:#000;background:#fff}
+  #printSheet th{font-weight:bold;background:#f0f0f0}
+  #printSheet th:last-child,#printSheet td:last-child{display:none}
+  #printSheet .ps-empty{text-align:center;padding:20px;border:1px solid #555}
+}
+</style>
+
+
+<meta name="theme-color" content="#17364d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أعمال الموجّهة">
+<link rel="manifest" href="manifest.json">
+
+</head>
+<body>
+<div id="printSheet"></div>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<h1>برنامج أعمال الموجّهة</h1>
+<small>ثانوية السيدة عائشة رضي الله عنها الشرعية للبنات</small>
+</div>
+<div id="nav" class="nav"><button onclick="show('dashboard')">🏠 الرئيسية</button></div>
+</aside>
+
+<main class="main">
+<div class="install-card">
+  <b>📱 نسخة الجوال الاحترافية</b><br>
+  <small>يمكنك إضافة البرنامج إلى الشاشة الرئيسية ليعمل كتطبيق مستقل.</small><br>
+  <button class="install-btn" onclick="installPWA()">➕ إضافة إلى الشاشة الرئيسية</button>
+</div>
+<header class="topbar no-print">
+<div class="title"><h2 id="pageTitle">لوحة التحكم</h2><p id="schoolLine"></p></div>
+<div class="actions">
+<button class="btn light" onclick="backup()">💾 نسخة احتياطية</button>
+<button class="btn light" onclick="document.getElementById('restoreFile').click()">♻️ استعادة</button>
+<input id="restoreFile" type="file" accept=".json" class="hidden" onchange="restore(event)">
+<button class="btn secondary" onclick="window.print()">🖨️ طباعة</button>
+</div>
+</header>
+
+<section id="dashboard" class="section active">
+<div class="grid">
+<div class="card stat"><div id="countStudents" class="num">0</div><div class="label">الطالبات</div></div>
+<div class="card stat"><div id="countTeachers" class="num">0</div><div class="label">المدرسون والمدرسات</div></div>
+<div class="card stat"><div id="countAttendance" class="num">0</div><div class="label">سجلات الغياب والتأخر</div></div>
+<div class="card stat"><div id="countCases" class="num">0</div><div class="label">الوقائع والحوادث</div></div>
+</div>
+<div class="panel" style="margin-top:16px"><h3>ملخص المتابعة</h3><div class="kpi">
+<div><b id="countWarnings">0</b><br>تنبيهات وإنذارات</div>
+<div><b id="countParents">0</b><br>تواصل واستدعاءات</div>
+<div><b id="countTasks">0</b><br>مهام منجزة اليوم</div>
+</div></div>
+<div class="panel"><h3>مهامي اليومية</h3><div id="dashboardTasks"></div></div>
+<div class="panel"><h3>تنبيهات ذكية</h3><div id="alerts"></div></div>
+</section>
+
+<section id="students" class="section">
+<div class="panel"><div class="toolbar"><input id="studentSearch" class="input search" placeholder="🔎 البحث بالاسم أو الصف أو ولي الأمر" oninput="renderStudents()"><button class="btn success" onclick="studentForm()">+ إضافة طالبة</button></div>
+<div class="tablewrap"><table><thead><tr><th>الطالبة</th><th>الصف/الشعبة</th><th>ولي الأمر</th><th>الهاتف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="studentsBody"></tbody></table></div></div>
+</section>
+
+<section id="teachers" class="section">
+<div class="panel"><div class="toolbar"><input id="teacherSearch" class="input search" placeholder="🔎 البحث عن مدرس/مدرسة" oninput="renderTeachers()"><button class="btn success" onclick="teacherForm()">+ إضافة مدرس</button></div>
+<div class="tablewrap"><table><thead><tr><th>الاسم</th><th>المادة</th><th>الهاتف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="teachersBody"></tbody></table></div></div>
+</section>
+
+<section id="attendance" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('attendance')">+ تسجيل غياب/تأخر</button><button class="btn light" onclick="exportData('attendance','سجل_الغياب')">📊 Excel</button></div><div class="tablewrap"><table id="attendanceTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>الحالة</th><th>العذر</th><th>ملاحظات</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="cases" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('cases')">+ واقعة/حادث طارئ</button><button class="btn light" onclick="exportData('cases','الوقائع_والحوادث')">📊 Excel</button></div><div class="tablewrap"><table id="casesTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>النوع</th><th>الوصف</th><th>الإجراء</th><th>الإبلاغ</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="teacherAttendance" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('teacherAttendance')">+ تسجيل حضور مدرس</button><button class="btn light" onclick="exportData('teacherAttendance','حضور_المدرسين')">📊 Excel</button></div><div class="tablewrap"><table id="teacherAttendanceTable"><thead><tr><th>التاريخ</th><th>المدرس</th><th>الحضور</th><th>الانصراف</th><th>الحالة</th><th>ملاحظات</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="teacherInspection" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('teacherInspection')">+ تفقّد مدرس</button></div><div class="tablewrap"><table id="teacherInspectionTable"><thead><tr><th>التاريخ</th><th>المدرس</th><th>الصف</th><th>الحصة</th><th>الغياب</th><th>ملاحظات</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="behavior" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('behavior')">+ تقييم/مخالفة سلوكية</button></div><div class="tablewrap"><table id="behaviorTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>البند</th><th>التقييم</th><th>الملاحظة</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="notices" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('notices')">+ تنبيه خطي</button><button class="btn secondary" onclick="recordForm('warnings')">+ إنذار مسجل</button></div><div class="tablewrap"><table id="noticesTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>النوع</th><th>السبب</th><th>الإجراء</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="parents" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('parents')">+ تواصل مع ولي الأمر</button><button class="btn secondary" onclick="recordForm('summons')">+ استدعاء ولي أمر</button></div><div class="tablewrap"><table id="parentsTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>النوع</th><th>السبب</th><th>النتيجة</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="study" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('study')">+ متابعة دراسية</button></div><div class="tablewrap"><table id="studyTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>المادة</th><th>المستوى</th><th>نقاط القوة/الضعف</th><th>الإجراء العلاجي</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="support" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('support')">+ متابعة خاصة</button></div><div class="tablewrap"><table id="supportTable"><thead><tr><th>الطالبة</th><th>الصف</th><th>نوع المتابعة</th><th>التسهيلات</th><th>الخطة</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="library" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('library')">+ قراءة/استعارة</button></div><div class="tablewrap"><table id="libraryTable"><thead><tr><th>التاريخ</th><th>الطالبة</th><th>الكتاب</th><th>النوع</th><th>الإعادة</th><th>التقييم</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="activities" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('activities')">+ نشاط/رحلة</button></div><div class="tablewrap"><table id="activitiesTable"><thead><tr><th>التاريخ</th><th>النشاط</th><th>النوع</th><th>المسؤول</th><th>المشاركات</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="projects" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('projects')">+ مشروع طلابي</button></div><div class="tablewrap"><table id="projectsTable"><thead><tr><th>المشروع</th><th>الصف</th><th>المشرف</th><th>البدء</th><th>الإنجاز</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="cleaning" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('cleaning')">+ متابعة نظافة</button></div><div class="tablewrap"><table id="cleaningTable"><thead><tr><th>التاريخ</th><th>الصف/الشعبة</th><th>النظافة</th><th>الترتيب</th><th>السبورة</th><th>الملاحظات</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="overtime" class="section"><div class="panel"><div class="toolbar"><button class="btn success" onclick="recordForm('overtime')">+ ساعة إضافية</button></div><div class="tablewrap"><table id="overtimeTable"><thead><tr><th>التاريخ</th><th>المدرس</th><th>المادة</th><th>الساعات</th><th>السبب</th><th>الاعتماد</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div></div></section>
+
+<section id="reports" class="section"><div class="panel"><h3>مركز التقارير</h3><div class="formgrid">
+<div class="field"><label>نوع التقرير</label><select id="reportType"><option value="students">الطالبات</option><option value="attendance">الغياب والتأخر</option><option value="cases">الوقائع والحوادث</option><option value="warnings">التنبيهات والإنذارات</option><option value="parents">أولياء الأمور</option><option value="study">التقصير والمتابعة الدراسية</option><option value="teachers">حضور المدرسين</option></select></div>
+<div class="field"><label>من تاريخ</label><input id="fromDate" type="date" class="input"></div><div class="field"><label>إلى تاريخ</label><input id="toDate" type="date" class="input"></div>
+</div><div class="actions" style="margin-top:14px"><button class="btn" onclick="makeReport()">عرض التقرير</button><button class="btn secondary" onclick="window.print()">🖨️ طباعة</button><button class="btn light" onclick="exportReport()">📊 Excel</button></div></div><div class="panel"><div id="reportResult" class="empty">اختر نوع التقرير ثم اضغط «عرض التقرير».</div></div></section>
+
+<section id="tasks" class="section"><div class="panel"><h3>مهامي اليومية</h3><div id="tasksPage"></div></div></section>
+
+<section id="settings" class="section"><div class="panel"><h3>إعدادات البرنامج</h3><div class="formgrid">
+<div class="field"><label>اسم الثانوية</label><input id="schoolSet" class="input"></div><div class="field"><label>اسم الموجّهة</label><input id="guideSet" class="input"></div><div class="field"><label>اسم المديرة</label><input id="directorSet" class="input"></div><div class="field"><label>العام الدراسي</label><input id="yearSet" class="input"></div>
+</div><button class="btn success" style="margin-top:14px" onclick="saveSettings()">حفظ الإعدادات</button></div>
+<div class="panel"><h3>إدارة البيانات</h3><button class="btn" onclick="backup()">💾 إنشاء نسخة احتياطية</button> <button class="btn light" onclick="document.getElementById('restoreFile').click()">♻️ استعادة</button> <button class="btn danger" onclick="resetAll()">حذف جميع البيانات</button></div></section>
+
+<div class="footer no-print">برنامج أعمال الموجّهة • نسخة محلية تعمل دون إنترنت
+<div class="designer">تصميم علي العثمان لعام ١٤٤٨هـ</div>
+</div>
+</main></div>
+
+<div id="modal" class="modal"><div class="modalbox"><div class="modalhead"><h3 id="modalTitle">إضافة</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+
+<script>
+const KEY='guide_school_program_v2';
+function fresh(){return{settings:{school:'ثانوية السيدة عائشة رضي الله عنها الشرعية للبنات',guide:'',director:'',year:'1448هـ'},students:[],teachers:[],attendance:[],cases:[],teacherAttendance:[],teacherInspection:[],behavior:[],notices:[],warnings:[],parents:[],summons:[],study:[],support:[],library:[],activities:[],projects:[],cleaning:[],overtime:[],tasks:{}}}
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||fresh();
+const navItems=[['dashboard','🏠','لوحة التحكم'],['students','👩‍🎓','الطالبات'],['teachers','👩‍🏫','المدرسون والمدرسات'],['attendance','📅','التفقّد والغياب'],['cases','🚨','الوقائع والحوادث'],['teacherAttendance','🖊️','توقيع المدرسين'],['teacherInspection','🔎','تفقّد المدرسين'],['behavior','⚖️','السلوك'],['notices','⚠️','التنبيهات والإنذارات'],['parents','☎️','أولياء الأمور'],['study','📚','التحصيل والتقصير'],['support','🤝','المتابعة الخاصة'],['library','📖','المكتبة والقراءة'],['activities','🎒','الأنشطة والرحلات'],['projects','💡','المشاريع الطلابية'],['cleaning','🧹','نظافة القاعات'],['overtime','⏱️','الساعات الإضافية'],['reports','📊','التقارير'],['tasks','✅','المهام اليومية'],['settings','⚙️','الإعدادات']];
+const configs={
+attendance:['تسجيل غياب/تأخر',[['date','التاريخ','date'],['student','الطالبة','student'],['status','الحالة','select:غائب,متأخر,خروج بإذن'],['excuse','العذر','text'],['notes','ملاحظات','textarea']]],
+cases:['واقعة أو حادث طارئ',[['date','التاريخ','date'],['student','الطالبة','student'],['type','نوع الواقعة','select:سلوكية,مشاجرة,تأخر,غياب,خروج دون إذن,حالة صحية طارئة,مشكلة صفية,أخرى'],['desc','وصف الواقعة','textarea'],['action','الإجراء المتخذ','textarea'],['notified','الإبلاغ','select:لا,الإدارة,ولي الأمر,كلاهما']]],
+teacherAttendance:['حضور مدرس',[['date','التاريخ','date'],['teacher','المدرس','teacher'],['in','وقت الحضور','time'],['out','وقت الانصراف','time'],['status','الحالة','select:حاضر,متأخر,غائب'],['notes','ملاحظات','textarea']]],
+teacherInspection:['تفقّد مدرس',[['date','التاريخ','date'],['teacher','المدرس','teacher'],['grade','الصف','text'],['lesson','الحصة','text'],['absence','عدد الغياب','number'],['notes','ملاحظات','textarea']]],
+behavior:['تقييم/مخالفة سلوكية',[['date','التاريخ','date'],['student','الطالبة','student'],['item','البند','select:الانضباط,احترام المدرسين,احترام الزميلات,الممتلكات,الزي,الحضور,المشاركة,النظافة,الصلاة,التعاون,أخرى'],['rating','التقييم','select:ممتاز,جيد جدًا,جيد,يحتاج متابعة,مخالفة'],['notes','الملاحظة','textarea']]],
+notices:['تنبيه خطي',[['date','التاريخ','date'],['student','الطالبة','student'],['reason','سبب التنبيه','textarea'],['action','الإجراء','textarea'],['notes','ملاحظات','textarea']]],
+warnings:['إنذار مسجل',[['date','التاريخ','date'],['student','الطالبة','student'],['reason','سبب الإنذار','textarea'],['previous','المخالفات السابقة','textarea'],['action','الإجراء المتخذ','textarea'],['parent','إعلام ولي الأمر','select:نعم,لا'],['notes','ملاحظات','textarea']]],
+parents:['تواصل مع ولي الأمر',[['date','التاريخ','date'],['student','الطالبة','student'],['type','النوع','select:إعلام غياب,اتصال,رسالة,حضور شخصي'],['reason','السبب','textarea'],['result','النتيجة','textarea'],['notes','ملاحظات','textarea']]],
+summons:['استدعاء ولي أمر',[['date','التاريخ','date'],['student','الطالبة','student'],['reason','سبب الاستدعاء','textarea'],['appointment','موعد الحضور','datetime-local'],['result','نتيجة المقابلة','textarea'],['notes','ملاحظات','textarea']]],
+study:['متابعة دراسية',[['date','التاريخ','date'],['student','الطالبة','student'],['subject','المادة','text'],['level','المستوى','select:متفوقة,جيدة,متوسطة,ضعيفة,متعثر'],['strength','نقاط القوة والضعف','textarea'],['plan','الإجراء العلاجي','textarea'],['follow','موعد المتابعة','date']]],
+support:['متابعة خاصة',[['student','الطالبة','student'],['grade','الصف','text'],['type','نوع المتابعة','text'],['facilities','التسهيلات','textarea'],['plan','الخطة','textarea'],['notes','ملاحظات','textarea']]],
+library:['قراءة/استعارة',[['date','التاريخ','date'],['student','الطالبة','student'],['book','اسم الكتاب','text'],['type','النوع','select:قراءة,استعارة'],['return','تاريخ الإعادة','date'],['rating','التقييم','select:ممتاز,جيد جدًا,جيد,يحتاج تشجيع'],['notes','ملاحظات','textarea']]],
+activities:['نشاط/رحلة',[['date','التاريخ','date'],['name','اسم النشاط','text'],['type','النوع','select:نشاط,رحلة,فعالية'],['responsible','المسؤول','text'],['participants','المشاركات','textarea'],['status','الحالة','select:مخطط,منفذ,مؤجل,ملغى']]],
+projects:['مشروع طلابي',[['name','المشروع','text'],['grade','الصف','text'],['supervisor','المشرف','text'],['start','تاريخ البدء','date'],['progress','نسبة الإنجاز','number'],['status','الحالة','select:مخطط,قيد التنفيذ,منجز,متوقف']]],
+cleaning:['متابعة نظافة',[['date','التاريخ','date'],['grade','الصف/الشعبة','text'],['clean','النظافة','select:ممتاز,جيد جدًا,جيد,يحتاج متابعة'],['order','الترتيب','select:ممتاز,جيد جدًا,جيد,يحتاج متابعة'],['board','السبورة','select:ممتاز,جيد جدًا,جيد,يحتاج متابعة'],['notes','ملاحظات','textarea']]],
+overtime:['ساعة إضافية',[['date','التاريخ','date'],['teacher','المدرس','teacher'],['subject','المادة','text'],['hours','الساعات','number'],['reason','السبب','textarea'],['approved','الاعتماد','select:معتمد,غير معتمد,قيد المراجعة']]]
+};
+const tableMap={
+attendance:['date','student','status','excuse','notes'],cases:['date','student','type','desc','action','notified'],
+teacherAttendance:['date','teacher','in','out','status','notes'],teacherInspection:['date','teacher','grade','lesson','absence','notes'],
+behavior:['date','student','item','rating','notes'],study:['date','student','subject','level','strength','plan'],support:['student','grade','type','facilities','plan'],
+library:['date','student','book','type','return','rating'],activities:['date','name','type','responsible','participants','status'],
+projects:['name','grade','supervisor','start','progress','status'],cleaning:['date','grade','clean','order','board','notes'],
+overtime:['date','teacher','subject','hours','reason','approved']
+};
+const labels={date:'التاريخ',student:'الطالبة',teacher:'المدرس',status:'الحالة',excuse:'العذر',notes:'ملاحظات',type:'النوع',desc:'الوصف',action:'الإجراء',notified:'الإبلاغ',in:'الحضور',out:'الانصراف',grade:'الصف',lesson:'الحصة',absence:'الغياب',item:'البند',rating:'التقييم',subject:'المادة',level:'المستوى',strength:'نقاط القوة والضعف',plan:'الخطة/الإجراء',follow:'المتابعة',facilities:'التسهيلات',book:'الكتاب',return:'الإعادة',name:'الاسم',responsible:'المسؤول',participants:'المشاركات',progress:'الإنجاز',start:'البدء',supervisor:'المشرف',clean:'النظافة',order:'الترتيب',board:'السبورة',hours:'الساعات',reason:'السبب',approved:'الاعتماد'};
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function today(){return new Date().toISOString().slice(0,10)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));refresh()}
+function buildNav(){document.getElementById('nav').innerHTML=navItems.map(x=>`<button data-id="${x[0]}" onclick="show('${x[0]}')">${x[1]} ${x[2]}</button>`).join('')}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));document.getElementById('pageTitle').textContent=navItems.find(x=>x[0]===id)?.[2]||'';renderAll()}
+function refresh(){
+document.getElementById('countStudents').textContent=db.students.length;document.getElementById('countTeachers').textContent=db.teachers.length;document.getElementById('countAttendance').textContent=db.attendance.length;document.getElementById('countCases').textContent=db.cases.length;document.getElementById('countWarnings').textContent=db.notices.length+db.warnings.length;document.getElementById('countParents').textContent=db.parents.length+db.summons.length;document.getElementById('schoolLine').textContent=db.settings.school;renderTasks();renderAlerts()}
+function renderAll(){refresh();renderStudents();renderTeachers();Object.keys(tableMap).forEach(renderTable);renderNotices();renderParents();loadSettings()}
+
+function preparePrint(){
+  const active=document.querySelector('.section.active');
+  const sheet=document.getElementById('printSheet');
+  if(!active || !sheet){return;}
+
+  const school=db.settings.school||'';
+  const guide=db.settings.guide||'';
+  const director=db.settings.director||'';
+  const title=document.getElementById('pageTitle')?.textContent||'';
+
+  let table=null;
+  let sourceTable=active.querySelector('table');
+
+  // For the report center, use the generated report table.
+  if(active.id==='reports'){
+    sourceTable=active.querySelector('#reportResult table');
+  }
+
+  if(sourceTable){
+    table=sourceTable.cloneNode(true);
+    table.querySelectorAll('tr').forEach(tr=>{
+      const cells=tr.querySelectorAll('th,td');
+      if(cells.length) cells[cells.length-1].remove();
+    });
+  }
+
+  sheet.innerHTML=`
+    <div class="ps-title">
+      <h1>${esc(school)}</h1>
+      <h2>${esc(title)}</h2>
+      <div class="ps-meta">
+        اسم الموجّهة: <b>${esc(guide)}</b>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        اسم مديرة الثانوية: <b>${esc(director)}</b>
+      </div>
+    </div>
+    ${table ? table.outerHTML : '<div class="ps-empty">لا يوجد جدول لطباعته.</div>'}
+  `;
+}
+window.addEventListener('beforeprint',preparePrint);
+
+
+function renderStudents(){
+let q=(document.getElementById('studentSearch')?.value||'').toLowerCase();let rows=db.students.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+document.getElementById('studentsBody').innerHTML=rows.length?rows.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.grade)} / ${esc(s.classroom)}</td><td>${esc(s.parent)}</td><td>${esc(s.phone)}</td><td><span class="badge">${esc(s.status||'منتظمة')}</span></td><td><button class="btn light" onclick="studentForm('${s.id}')">تعديل</button> <button class="btn danger" onclick="remove('students','${s.id}')">حذف</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد بيانات.</td></tr>'}
+function renderTeachers(){
+let q=(document.getElementById('teacherSearch')?.value||'').toLowerCase();let rows=db.teachers.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
+document.getElementById('teachersBody').innerHTML=rows.length?rows.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.subject)}</td><td>${esc(s.phone)}</td><td>${esc(s.status||'فعال')}</td><td><button class="btn light" onclick="teacherForm('${s.id}')">تعديل</button> <button class="btn danger" onclick="remove('teachers','${s.id}')">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">لا توجد بيانات.</td></tr>'}
+function opts(type){return type==='student'?db.students.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} — ${esc(x.grade)}</option>`).join(''):db.teachers.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} — ${esc(x.subject)}</option>`).join('')}
+function inputFor(f,v=''){
+let [key,label,type]=f,html='';
+if(type==='student'||type==='teacher')html=`<select name="${key}" class="input"><option value="">اختر ${type==='student'?'الطالبة':'المدرس'}</option>${opts(type)}</select>`;
+else if(type.startsWith('select:'))html=`<select name="${key}" class="input">${type.slice(7).split(',').map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+else if(type==='textarea')html=`<textarea name="${key}" rows="3">${esc(v)}</textarea>`;
+else html=`<input name="${key}" class="input" type="${type}" value="${esc(v)}">`;
+return `<div class="field ${type==='textarea'?'full':''}"><label>${esc(label)}</label>${html}</div>`}
+function recordForm(kind,id=null){
+let [title,fields]=configs[kind],old=id?(db[kind]||[]).find(x=>x.id===id)||{}:{};
+document.getElementById('modalTitle').textContent=(id?'تعديل ':'إضافة ')+title;
+document.getElementById('modalBody').innerHTML=`<form id="dynamicForm"><div class="formgrid">${fields.map(f=>inputFor(f,old[f[0]]??(f[0]==='date'?today():''))).join('')}</div><div class="actions" style="margin-top:14px"><button class="btn success">حفظ</button><button type="button" class="btn light" onclick="closeModal()">إلغاء</button></div></form>`;
+if(old.student)document.querySelector('[name=student]').value=old.student;if(old.teacher)document.querySelector('[name=teacher]').value=old.teacher;
+document.getElementById('dynamicForm').onsubmit=e=>{e.preventDefault();let o={id:id||uid()};new FormData(e.target).forEach((v,k)=>o[k]=v);db[kind]=db[kind]||[];let i=db[kind].findIndex(x=>x.id===o.id);i>=0?db[kind][i]=o:db[kind].unshift(o);persist();closeModal()}
+document.getElementById('modal').classList.add('show')}
+function studentForm(id=null){
+let old=id?db.students.find(x=>x.id===id)||{}:{};
+let fields=[['name','الاسم الثلاثي','text'],['grade','الصف','text'],['classroom','الشعبة','text'],['studentNo','رقم القيد','text'],['parent','اسم ولي الأمر','text'],['phone','هاتف ولي الأمر','tel'],['address','العنوان','text'],['status','الحالة','select:منتظمة,متابعة,متعثرّة,متفوقة,منقولة,منقطعة'],['notes','ملاحظات الموجّهة','textarea']];
+document.getElementById('modalTitle').textContent=id?'تعديل ملف طالبة':'إضافة طالبة';document.getElementById('modalBody').innerHTML=`<form id="studentForm"><div class="formgrid">${fields.map(f=>inputFor(f,old[f[0]]||'')).join('')}</div><div class="actions" style="margin-top:14px"><button class="btn success">حفظ الملف</button></div></form>`;
+document.getElementById('studentForm').onsubmit=e=>{e.preventDefault();let o={id:id||uid()};new FormData(e.target).forEach((v,k)=>o[k]=v);let i=db.students.findIndex(x=>x.id===o.id);i>=0?db.students[i]=o:db.students.unshift(o);persist();closeModal()};document.getElementById('modal').classList.add('show')}
+function teacherForm(id=null){
+let old=id?db.teachers.find(x=>x.id===id)||{}:{},fields=[['name','اسم المدرس/المدرسة','text'],['subject','المادة','text'],['phone','الهاتف','tel'],['status','الحالة','select:فعال,متوقف,منقول'],['notes','ملاحظات','textarea']];
+document.getElementById('modalTitle').textContent=id?'تعديل مدرس':'إضافة مدرس';document.getElementById('modalBody').innerHTML=`<form id="teacherForm"><div class="formgrid">${fields.map(f=>inputFor(f,old[f[0]]||'')).join('')}</div><div class="actions" style="margin-top:14px"><button class="btn success">حفظ</button></div></form>`;
+document.getElementById('teacherForm').onsubmit=e=>{e.preventDefault();let o={id:id||uid()};new FormData(e.target).forEach((v,k)=>o[k]=v);let i=db.teachers.findIndex(x=>x.id===o.id);i>=0?db.teachers[i]=o:db.teachers.unshift(o);persist();closeModal()};document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function remove(kind,id){if(confirm('هل تريد حذف هذا السجل نهائيًا؟')){db[kind]=db[kind].filter(x=>x.id!==id);persist()}}
+function actions(kind,id){return `<button class="btn light" onclick="recordForm('${kind}','${id}')">تعديل</button> <button class="btn danger" onclick="remove('${kind}','${id}')">حذف</button>`}
+function renderTable(kind){
+let t=document.getElementById(kind+'Table');if(!t)return;let body=t.querySelector('tbody'),keys=tableMap[kind],rows=db[kind]||[];
+body.innerHTML=rows.length?rows.map(r=>`<tr>${keys.map(k=>`<td>${esc(r[k])}</td>`).join('')}<td>${actions(kind,r.id)}</td></tr>`).join(''):`<tr><td colspan="20" class="empty">لا توجد بيانات.</td></tr>`}
+function renderNotices(){
+let body=document.querySelector('#noticesTable tbody'),rows=[...db.notices.map(x=>({...x,_kind:'notices',type:'تنبيه خطي'})),...db.warnings.map(x=>({...x,_kind:'warnings',type:'إنذار مسجل'}))];
+body.innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td><span class="badge ${r._kind==='warnings'?'red':'gold'}">${r.type}</span></td><td>${esc(r.reason)}</td><td>${esc(r.action)}</td><td>${actions(r._kind,r.id)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد بيانات.</td></tr>'}
+function renderParents(){
+let body=document.querySelector('#parentsTable tbody'),rows=[...db.parents.map(x=>({...x,_kind:'parents',type:x.type||'تواصل'})),...db.summons.map(x=>({...x,_kind:'summons',type:'استدعاء ولي أمر'}))];
+body.innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.type)}</td><td>${esc(r.reason)}</td><td>${esc(r.result)}</td><td>${actions(r._kind,r.id)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">لا توجد بيانات.</td></tr>'}
+const tasks=['الحضور قبل الدوام بربع ساعة على الأقل','متابعة الاجتماع الصباحي','تنظيم دخول الطالبات إلى الصفوف','التفقّد ومتابعة الغياب','متابعة الانضباط والسلوك','متابعة الدروس','متابعة النظافة','متابعة الصلاة','تسجيل الوقائع الطارئة','إعداد التقرير اليومي'];
+function renderTasks(){
+let d=today();db.tasks[d]=db.tasks[d]||{};let html=tasks.map((x,i)=>`<label style="display:block;padding:9px;border-bottom:1px solid #eee"><input type="checkbox" ${db.tasks[d][i]?'checked':''} onchange="task(${i},this.checked)"> ${x}</label>`).join('');
+document.getElementById('dashboardTasks').innerHTML=html;document.getElementById('tasksPage').innerHTML=html;document.getElementById('countTasks').textContent=Object.values(db.tasks[d]).filter(Boolean).length}
+function task(i,v){db.tasks[today()][i]=v;persist()}
+function renderAlerts(){
+let arr=[];let abs={};db.attendance.forEach(x=>{if(x.status==='غائب')abs[x.student]=(abs[x.student]||0)+1});Object.entries(abs).forEach(([n,c])=>{if(c>=3)arr.push(`الطالبة <b>${esc(n)}</b> لديها ${c} حالات غياب.`)});if(db.warnings.length)arr.push(`يوجد ${db.warnings.length} إنذار مسجل يحتاج إلى المراجعة.`);
+document.getElementById('alerts').innerHTML=arr.length?arr.map(x=>`<div class="notice">🔔 ${x}</div>`).join(''):'<div class="empty">لا توجد تنبيهات حالية.</div>'}
+function saveSettings(){db.settings.school=document.getElementById('schoolSet').value.trim()||db.settings.school;db.settings.guide=document.getElementById('guideSet').value.trim();db.settings.director=document.getElementById('directorSet').value.trim();db.settings.year=document.getElementById('yearSet').value.trim();persist();alert('تم حفظ الإعدادات.')}
+function loadSettings(){document.getElementById('schoolSet').value=db.settings.school;document.getElementById('guideSet').value=db.settings.guide;document.getElementById('directorSet').value=db.settings.director;document.getElementById('yearSet').value=db.settings.year}
+function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='نسخة_احتياطية_برنامج_الموجهة_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.students)throw 0;if(confirm('سيتم استبدال البيانات الحالية. متابعة؟')){db=x;persist();alert('تمت الاستعادة بنجاح.')}}catch(_){alert('الملف غير صالح.')}};r.readAsText(f);e.target.value=''}
+function resetAll(){if(confirm('سيتم حذف جميع البيانات من هذا الجهاز. هل أنت متأكد؟')){db=fresh();persist();alert('تمت إعادة البرنامج للوضع الأولي.')}}
+function makeReport(){
+let type=document.getElementById('reportType').value,from=document.getElementById('fromDate').value,to=document.getElementById('toDate').value,rows=[],headers=[];
+let range=x=>(!from||!x.date||x.date>=from)&&(!to||!x.date||x.date<=to);
+if(type==='students'){headers=['الاسم','الصف','الشعبة','ولي الأمر','الهاتف','الحالة'];rows=db.students.map(x=>[x.name,x.grade,x.classroom,x.parent,x.phone,x.status])}
+if(type==='attendance'){headers=['التاريخ','الطالبة','الحالة','العذر','ملاحظات'];rows=db.attendance.filter(range).map(x=>[x.date,x.student,x.status,x.excuse,x.notes])}
+if(type==='cases'){headers=['التاريخ','الطالبة','النوع','الوصف','الإجراء','الإبلاغ'];rows=db.cases.filter(range).map(x=>[x.date,x.student,x.type,x.desc,x.action,x.notified])}
+if(type==='warnings'){headers=['التاريخ','الطالبة','النوع','السبب','الإجراء'];rows=[...db.notices.map(x=>({...x,type:'تنبيه'})),...db.warnings.map(x=>({...x,type:'إنذار'}))].filter(range).map(x=>[x.date,x.student,x.type,x.reason,x.action])}
+if(type==='parents'){headers=['التاريخ','الطالبة','النوع','السبب','النتيجة'];rows=[...db.parents.map(x=>({...x,type:x.type||'تواصل'})),...db.summons.map(x=>({...x,type:'استدعاء'}))].filter(range).map(x=>[x.date,x.student,x.type,x.reason,x.result])}
+if(type==='study'){headers=['التاريخ','الطالبة','المادة','المستوى','نقاط القوة والضعف','الإجراء'];rows=db.study.filter(range).map(x=>[x.date,x.student,x.subject,x.level,x.strength,x.plan])}
+if(type==='teachers'){headers=['التاريخ','المدرس','الحضور','الانصراف','الحالة','ملاحظات'];rows=db.teacherAttendance.filter(range).map(x=>[x.date,x.teacher,x.in,x.out,x.status,x.notes])}
+window.report={headers,rows};document.getElementById('reportResult').innerHTML=`<div class="print-header"><h2>${esc(db.settings.school)}</h2><h3>تقرير أعمال الموجّهة</h3><div class="print-names"><span>اسم الموجّهة: <b>${esc(db.settings.guide||'')}</b></span>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;<span>اسم مديرة الثانوية: <b>${esc(db.settings.director||'')}</b></span></div></div><div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}" class="empty">لا توجد نتائج.</td></tr>`}</tbody></table></div><p>عدد السجلات: <b>${rows.length}</b></p>`}
+function exportReport(){if(!window.report)makeReport();download(window.report.headers,window.report.rows,'تقرير_أعمال_الموجهة')}
+function exportData(kind,name){let keys=tableMap[kind],rows=(db[kind]||[]).map(r=>keys.map(k=>r[k]));download(keys.map(k=>labels[k]||k),rows,name)}
+function download(headers,rows,name){let html='<html><meta charset="UTF-8"><table dir="rtl"><tr>'+headers.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('')+'</table></html>';let b=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.xls';a.click();URL.revokeObjectURL(a.href)}
+buildNav();renderAll();
+</script>
+
+<script>
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredInstallPrompt=e;
+});
+async function installPWA(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+  }else{
+    alert('من Chrome: اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».');
+  }
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+
+</body>
+</html>
